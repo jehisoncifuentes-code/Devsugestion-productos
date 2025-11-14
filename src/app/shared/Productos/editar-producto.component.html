@@ -1,0 +1,69 @@
+<section class="form-container">
+  <div class="bank-header">
+    <span class="bank-icon">🏦</span>
+    <span class="bank-title">BANCO</span>
+  </div>
+
+  <h3 class="form-title">Editar producto</h3>
+  <hr class="form-separator" />
+
+  <form [formGroup]="form" (ngSubmit)="submitForm()">
+    <div class="form-grid">
+
+      <div class="field">
+        <label for="id">ID</label>
+        <input id="id" type="text" formControlName="id" readonly class="readonly" />
+      </div>
+
+      <div class="field">
+        <label for="name">Nombre</label>
+        <input id="name" type="text" formControlName="name" 
+        [ngClass]="{ invalid: form.controls.name.touched && form.controls.name.invalid }" />
+        <small *ngIf="form.controls.name.touched && form.controls.name.invalid">
+          Este campo es requerido
+        </small>
+      </div>
+
+      <div class="field full">
+        <label for="description">Descripción</label>
+        <textarea id="description" rows="3" formControlName="description" [ngClass]="{ invalid: form.controls.description.touched && form.controls.description.invalid }">
+         <small *ngIf="form.controls.description.touched && form.controls.description.invalid">
+          Este campo es requerido
+        </small>   
+        </textarea>
+      </div>
+
+      <div class="field">
+        <label for="logo">Logo (URL)</label>
+        <input id="logo" type="text" formControlName="logo"
+        [ngClass]="{ invalid: form.controls.logo.touched && form.controls.logo.invalid }" />
+        <small *ngIf="form.controls.logo.touched && form.controls.logo.invalid">
+          Este campo es requerido
+        </small>
+      </div>
+
+      <div class="field">
+        <label for="releaseDate">Fecha de liberación</label>
+        <input
+          id="releaseDate"
+          type="date"
+          formControlName="releaseDate"
+          (change)="onReleaseDateChange()" 
+          [ngClass]="{ invalid: form.controls.releaseDate.touched && form.controls.releaseDate.invalid }"/>
+          <small *ngIf="form.controls.releaseDate.touched && form.controls.releaseDate.invalid">
+          La fecha debe ser igual o mayor a hoy
+        </small>
+      </div>
+
+      <div class="field">
+        <label for="revisionDate">Fecha de revisión</label>
+        <input id="revisionDate" type="date" formControlName="revisionDate" />
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button type="button" class="btn-secondary" (click)="cancelar()">Cancelar</button>
+      <button type="submit" class="btn-primary">Guardar cambios</button>
+    </div>
+  </form>
+</section>

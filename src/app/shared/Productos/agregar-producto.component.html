@@ -1,0 +1,106 @@
+<section class="form-container">
+  <div class="bank-header">
+    <span class="bank-icon">🏦</span>
+    <span class="bank-title">BANCO</span>
+  </div>
+
+  <h3 class="form-title">Formulario de Registro</h3>
+  <hr class="form-separator" />
+
+  <form [formGroup]="form" (ngSubmit)="submitForm()">
+    <div class="form-grid">
+
+
+      <div class="field">
+        <label for="id">ID</label>
+        <input
+          id="id"
+          type="text"
+          formControlName="id"
+          [ngClass]="{ invalid: form.controls.id.touched && form.controls.id.invalid }" />
+        <small *ngIf="form.controls.id.touched && form.controls.id.invalid">
+          ID no válido
+        </small>
+        <small
+    *ngIf="form.controls.id.touched && form.controls.id.hasError('idDuplicado')">
+    El ID ya existe, por favor ingresa uno diferente.
+  </small>
+      </div>
+
+
+      <div class="field">
+        <label for="name">Nombre</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          [ngClass]="{ invalid: form.controls.name.touched && form.controls.name.invalid }" />
+        <small *ngIf="form.controls.name.touched && form.controls.name.invalid">
+          Este campo es requerido
+        </small>
+      </div>
+
+
+      <div class="field full">
+        <label for="description">Descripción</label>
+        <textarea
+          id="description"
+          rows="3"
+          formControlName="description"
+          [ngClass]="{ invalid: form.controls.description.touched && form.controls.description.invalid }">
+        </textarea>
+        <small *ngIf="form.controls.description.touched && form.controls.description.invalid">
+          Este campo es requerido
+        </small>
+      </div>
+
+
+      <div class="field">
+        <label for="logo">Logo</label>
+        <input
+          id="logo"
+          type="text"
+          formControlName="logo"
+          [ngClass]="{ invalid: form.controls.logo.touched && form.controls.logo.invalid }" />
+        <small *ngIf="form.controls.logo.touched && form.controls.logo.invalid">
+          Este campo es requerido
+        </small>
+      </div>
+
+
+      <div class="field">
+        <label for="releaseDate">Fecha de Liberación</label>
+        <input
+          id="releaseDate"
+          type="date"
+          formControlName="releaseDate"
+          (change)="onReleaseDateChange()"
+          [ngClass]="{ invalid: form.controls.releaseDate.touched && form.controls.releaseDate.invalid }" />
+        <small *ngIf="form.controls.releaseDate.touched && form.controls.releaseDate.invalid">
+          La fecha debe ser igual o mayor a hoy
+        </small>
+      </div>
+
+
+      <div class="field full-sm">
+        <label for="revisionDate">Fecha de Revisión</label>
+        <input
+          id="revisionDate"
+          type="date"
+          formControlName="revisionDate"
+          readonly
+          class="readonly" />
+      </div>
+
+    </div>
+
+    <div class="buttons">
+      <button type="button" class="btn-secondary" (click)="resetForm()">
+        Reiniciar
+      </button>
+      <button type="submit" class="btn-primary" >
+        Enviar
+      </button>
+    </div>
+  </form>
+</section>

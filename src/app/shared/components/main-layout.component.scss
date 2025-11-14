@@ -1,0 +1,22 @@
+:host { 
+        display: grid; grid-template-rows: auto 1fr auto; min-height: 100dvh;
+         background: #0f172a; color: #e2e8f0; --accent: #22d3ee; 
+}
+
+.app-header { 
+            display:flex; align-items:center; justify-content:space-between;
+            padding:12px 20px; border-bottom:1px solid rgba(255,255,255,.08); background:#0b1220;
+            .brand{display:flex; gap:10px; align-items:center;} .logo{font-size:22px;}
+            h1{font-size:16px; font-weight:600; margin:0;}
+}
+.nav{
+    display:flex; gap:16px;
+    a{color:#cbd5e1; text-decoration:none; padding:6px 10px; border-radius:8px;
+    &:hover{background:rgba(255,255,255,.06);} &.active{color:#0e7490; background:#a5f3fc;}
+  }
+}
+.app-content{padding:20px;}
+.app-footer{
+    padding:8px 20px; border-top:1px solid rgba(255,255,255,.08); color:#94a3b8;
+}
+
